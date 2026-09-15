@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { FeelTemplate, Flavour, VoiceName } from '../types.ts'
 import { FLAVOURS } from '../../../src/lib/theory/names.ts'
 import { INTERVALS } from '../../../src/lib/theory/scales.ts'
+import { BASS_SUSTAIN_DEFAULT, BASS_SUSTAIN_FLOOR } from '../events/bass.ts'
 import { TEMPLATES, allTemplates, templateById } from './index.ts'
 import { FLAVOURS_MAX, FLAVOURS_MIN, flavourFailures } from './rules.ts'
 
@@ -462,6 +463,20 @@ describe('the seventh feel — feature-25 R19, R20, AC13', () => {
     }
     for (const voice of ['kick', 'snare', 'hatClosed', 'rim', 'bass', 'comp'] as VoiceName[]) {
       expect(feel.voices, `${feel.id} does not name ${voice}`).toContain(voice)
+    }
+  })
+})
+
+describe('a feel can pop the note a rest follows — V3', () => {
+  it('declares the rest pop on one feel only, above the shared cap and at or above the floor', () => {
+    const declaring = allTemplates().filter((feel) => feel.bassRestPop !== undefined)
+    expect(declaring.map((feel) => feel.id)).toEqual(['straight-funk'])
+    for (const feel of declaring) {
+      const pop = feel.bassRestPop!
+      // At or under the cap the pop would fire on notes the clamp already shortens,
+      // and the cap would go dead.
+      expect(pop.gapFrom, feel.id).toBeGreaterThan(BASS_SUSTAIN_DEFAULT)
+      expect(pop.sustain, feel.id).toBeGreaterThanOrEqual(BASS_SUSTAIN_FLOOR)
     }
   })
 })

@@ -77,3 +77,4 @@ replaced it.
 | [0052](0052-a-groove-is-not-built-from-a-named-song.md) | A groove is not built from a named song | 🚫 Rejected — replaces [0045](0045-a-song-becomes-a-groove-inside-the-existing-styles.md) | 2026-09-11 |
 | [0053](0053-stats-are-computed-on-the-server.md) | Stats are computed on the server | ✅ Accepted — amends [0001](0001-progress-lives-in-the-browser-only.md) | 2026-09-11 |
 | [0054](0054-the-stats-page-shows-no-guilt.md) | The stats page shows no guilt | ✅ Accepted | 2026-09-11 |
+| [0055](0055-bass-note-length-may-depend-on-the-rest-that-follows.md) | Bass note length may depend on the rest that follows it | ✅ Accepted | 2026-09-15 |

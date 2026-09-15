@@ -4,22 +4,22 @@
   "grooves": [
     {
       "id": "groove-01",
-      "sha256": "fbe1dd6e96403455aebb9c2ef0ed01f780843c4dcf50d77e446583712361fa9b",
+      "sha256": "67c10e9712c669bec565c9268b1faff14eff97cf03ca26f17b7f9ab4d716f4ce",
       "bytes": 879011
     },
     {
       "id": "groove-02",
-      "sha256": "0d76f6fec714e9e14205077af6376d94a99366f4dca67dd4c947d07b6364bab1",
+      "sha256": "3a305aee592b3a3796dc6cc280491f6dd2f50600021ed9c835fdf3fc1d1cc898",
       "bytes": 961767
     },
     {
       "id": "groove-03",
-      "sha256": "bc8710c43accab12f36cc9420db088ab1e215d5289add36f27b6685f7d4ceefe",
+      "sha256": "d4b453a748f70e2e6914103a6df85026ca442febda617f5ce71dc211d3b581de",
       "bytes": 896565
     },
     {
       "id": "groove-04",
-      "sha256": "331cd8e4c78b54c306fd554292fdd49c015569950bf122152f757d5b8a512be7",
+      "sha256": "751decdb6f192409234ee97d95968f88d793f3921b9f1293a5fd01f3a36dae7f",
       "bytes": 896565
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "id": "groove-18",
-      "sha256": "cfa7496033fcabb9fd81f1a511f08f9ed9917cf9d8d8e3254f0b8a7dcd25b27e",
+      "sha256": "367c9c3fb8a2f35d11842307fc1c87b8e41758078d99c6523c8fa4a7678af00d",
       "bytes": 961767
     },
     {
@@ -89,7 +89,7 @@
     },
     {
       "id": "groove-22",
-      "sha256": "1ac7a4db356d439b170ae5ecf3b719d881d10c6a57065e487b6e8322a8beea39",
+      "sha256": "3a156dc03072d9b887b3aea9cf1a091b684f7aa29805f49e403794bd0409704d",
       "bytes": 870861
     },
     {

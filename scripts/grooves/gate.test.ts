@@ -744,6 +744,33 @@ const QUICK_22_SCOPE =
 const QUICK_24_APPROVAL =
   'it’s nice. The bass sounds much fuller. That was definitely a good decision. All signed off'
 
+// V3 gave straight-funk a rest articulation: a drawn bass note with a gap of six
+// sixteenths or more to the next onset rings 2 instead of the shared cap of 3, and plays
+// one bass velocity tier louder. Only straight-funk declares it, so only its six grooves
+// moved — 128 bass events shortened and 40 promoted, every onset time unchanged.
+const V3_APPROVAL = 'it’s nice. all grooves sound more funky. approved'
+
+// Said of straight-funk on 2026-09-15, after all six of its grooves were re-rendered and
+// no other feel's were. The words name the grooves collectively rather than one, so the
+// verdict covers all six and no single groove is recorded here as the one played.
+//
+// What was not asked, and matters more than usual: groove-01 is now byte-identical to its
+// pre-quick-24 render, 67c10e97…f4ce. All 24 of the notes quick-24 lengthened to 3 have a
+// gap of six or more, so every one of them pops back, and none of its popped notes climbs
+// a tier — it is the one groove of the six that comes out flat 2.00 across the line, which
+// is the articulation quick-24 retired and QUICK_24_APPROVAL called “much fuller”. The
+// other five keep 16–28 long notes each. No threshold between 3 and 6 changes that, and 7
+// was rejected on its own musical grounds. Nothing was asked about level or balance;
+// straight-funk's bass fell from −4.86 to −5.17 dB over its kick and no gain.bass was
+// trimmed. No device was recorded.
+const V3_SCOPE =
+  'Said of straight-funk on 2026-09-15, the only feel V3 moved. The words cover all six ' +
+  'of its grooves and name no single one as played. 128 of this feel’s 332 bass notes went ' +
+  'from 3.00 to 2.00 sixteenths and 40 of those gained a velocity tier, taking the feel ' +
+  'from 108 short and 224 long to 236 short and 96 long — the pop the change argued a flat ' +
+  'cap never had. groove-01 is the exception and is recorded above: it comes out flat 2.00 ' +
+  'and byte-identical to its pre-quick-24 render.'
+
 // The half the approval cannot carry on its own: which grooves each feel's verdict
 // reaches, and what was not asked. Common to all seven — no device was recorded, and
 // nothing was asked about level or balance, which matters more here than usual because
@@ -1249,12 +1276,16 @@ const SIGN_OFFS: SignOff[] = [
     // Re-pinned 2026-09-10 for quick-24's raised bass sustain cap, in
     // QUICK_24_APPROVAL's words — covered by its feel’s verdict, not played. The file at this path is
     // fbe1dd6e96403455aebb9c2ef0ed01f780843c4dcf50d77e446583712361fa9b,  879011 bytes.
+    // Re-pinned 2026-09-15 for V3's rest articulation, in V3_APPROVAL's words. The file at
+    // this path is 67c10e9712c669bec565c9268b1faff14eff97cf03ca26f17b7f9ab4d716f4ce,
+    // 879011 bytes — the same file feature-28 shipped on 2026-09-08, because V3 pops every
+    // note quick-24 lengthened here and promotes none. See V3_SCOPE's note.
     id: 'groove-01',
-    pcm: '24ecb68055e335ad1cfc6303fa0bdc5800e8cfa12c1a2ca2c2a95be982b7df43',
+    pcm: '0765f01f98d3121a83c291d43220a91ee720ee30c548b6a350cb7c25ce4e2768',
     mp3: null,
     file: 'public/grooves/groove-01.mp3',
-    approval: QUICK_24_APPROVAL,
-    scope: QUICK_24_SCOPES['straight-funk'],
+    approval: V3_APPROVAL,
+    scope: V3_SCOPE,
     upstream:
       'samples/pack.json — the bass’s Pastabass tagliatelle set as much as the comp’s ' +
       'single dyn2 layer or the kick and snare alternates — KICK_PATTERNS, ' +
@@ -1289,12 +1320,16 @@ const SIGN_OFFS: SignOff[] = [
     // Re-pinned 2026-09-10 for quick-24's raised bass sustain cap, in
     // QUICK_24_APPROVAL's words — played. The file at this path is
     // bc8710c43accab12f36cc9420db088ab1e215d5289add36f27b6685f7d4ceefe,  896565 bytes.
+    // Re-pinned 2026-09-15 for V3's rest articulation, in V3_APPROVAL's words. The file at
+    // this path is d4b453a748f70e2e6914103a6df85026ca442febda617f5ce71dc211d3b581de,
+    // 896565 bytes. 20 of its 48 bass notes shortened and 4 gained a tier, so unlike
+    // groove-01 it keeps its long/short contrast.
     id: 'groove-03',
-    pcm: 'e62dac422443db6583ebcce2969294a1743b95dc59881a39214c8d933e496e41',
+    pcm: 'c55a8c661c6f513de56e82b667ab2cabe89f0c262ca86bfeda10f94abfff15ca',
     mp3: null,
     file: 'public/grooves/groove-03.mp3',
-    approval: QUICK_24_APPROVAL,
-    scope: QUICK_24_SCOPES['straight-funk'],
+    approval: V3_APPROVAL,
+    scope: V3_SCOPE,
     upstream:
       'events.ts’s BASS_FLOOR_MIDI (25) — the constant feature-28 moved, and the first ' +
       'place to look when this fails — as much as samples/pack.json’s Pastabass ' +

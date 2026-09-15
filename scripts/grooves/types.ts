@@ -54,6 +54,11 @@ export type FixedFigure = {
 
 export type BassType = 'normal' | 'walking-bass'
 
+export type BassRestPop = {
+  gapFrom: number
+  sustain: number
+}
+
 export type FeelTemplate = {
   id: string
   tempoRange: [number, number]
@@ -75,6 +80,7 @@ export type FeelTemplate = {
   figures?: FixedFigure[]
   bassType?: BassType
   bassSustain?: number
+  bassRestPop?: BassRestPop
 }
 
 export type GrooveSpec = {

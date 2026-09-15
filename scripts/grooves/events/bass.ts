@@ -1,5 +1,6 @@
 import type { FeelTemplate } from '../types.ts'
 import { BARS_PER_PASS, PATTERN_RESOLUTION } from './grid.ts'
+import { VELOCITIES, velocityFor } from './velocity.ts'
 
 const BASS_BASE_MIDI = 24
 
@@ -302,10 +303,7 @@ export function buildBassLine({
 
   // Gap off the grid, not off the humanized onsets, so length does not jitter with the
   // timing walk kick and bass share.
-  const bassRing = (barInPass: number, step: number): number => {
-    const cap = template.bassSustain ?? BASS_SUSTAIN_DEFAULT
-    if (cap <= BASS_SUSTAIN_FLOOR) return BASS_SUSTAIN_FLOOR
-
+  const gapAt = (barInPass: number, step: number): number => {
     const later = bassFigure[barInPass].map((note) => note.step).filter((s) => s > step)
     const following = bassFigure[(barInPass + 1) % BARS_PER_PASS].map((note) => note.step)
     const gap =
@@ -313,8 +311,38 @@ export function buildBassLine({
         ? Math.min(...later) - step
         : template.subdivision - step + (following.length > 0 ? Math.min(...following) : 0)
 
-    const sixteenths = (gap * PATTERN_RESOLUTION) / template.subdivision
+    return (gap * PATTERN_RESOLUTION) / template.subdivision
+  }
+
+  const pop = template.bassRestPop
+
+  const bassRing = (barInPass: number, step: number): number => {
+    const cap = template.bassSustain ?? BASS_SUSTAIN_DEFAULT
+    if (cap <= BASS_SUSTAIN_FLOOR) return BASS_SUSTAIN_FLOOR
+
+    const sixteenths = gapAt(barInPass, step)
+    if (pop && sixteenths >= pop.gapFrom) return Math.max(BASS_SUSTAIN_FLOOR, pop.sustain)
     return Math.max(BASS_SUSTAIN_FLOOR, Math.min(cap, sixteenths))
+  }
+
+  const BASS_TIERS = [VELOCITIES.bass.weak, VELOCITIES.bass.medium, VELOCITIES.bass.strong]
+  const promote = (velocity: number): number => {
+    const at = BASS_TIERS.indexOf(velocity)
+    return at >= 0 && at < BASS_TIERS.length - 1 ? BASS_TIERS[at + 1] : velocity
+  }
+
+  // Last, after every block that adds or removes a note: silencing one widens its
+  // predecessor's gap, and `bassRing` is a closure that always reads the settled figure,
+  // so an earlier accent pass would disagree with the length it is meant to match.
+  if (pop && !walking) {
+    bassFigure.forEach((notes, bar) => {
+      for (const note of notes) {
+        if (gapAt(bar, note.step) < pop.gapFrom) continue
+        note.velocity = promote(
+          velocityFor('bass', (note.step * PATTERN_RESOLUTION) / template.subdivision),
+        )
+      }
+    })
   }
 
   return { figure: bassFigure, ring: bassRing }

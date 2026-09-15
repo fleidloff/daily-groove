@@ -205,11 +205,13 @@ offset — 7 dB on `boom-bap`, 5 dB on `second-line`, which had the same defect 
 less severe — so every relationship inside each kit is exactly the one that was
 declared, and only the kit-against-band balance moved. Both now measure comp −2.41 dB
 (`boom-bap`) and −3.32 dB (`second-line`) and bass −4.91 and −4.85 dB against their own
-kick, against `straight-funk`'s comp −2.69 and bass −4.86 — inside 1.0 dB on all four.
-Three of the four are far tighter than that, inside 0.3 dB; `second-line`'s comp is the
-one exception at 0.63 dB, and it earned that in quick-23 rather than in the re-gain.
+kick, against `straight-funk`'s comp −2.69 and bass −5.17 — inside 1.0 dB on all four.
+Two of the four are far tighter than that, inside 0.3 dB; `second-line`'s comp is the
+widest at 0.63 dB, which it earned in quick-23 rather than in the re-gain, and its bass
+sits at 0.32 dB since V3 shortened `straight-funk`'s.
 All three bass figures rose about 0.7 dB in quick-24 and none of the three gains moved,
-for the reason *Bass* gives below: the rise is note-time, not level. The
+for the reason *Bass* gives below: the rise is note-time, not level. V3 took
+`straight-funk`'s back down about 0.3 dB the same way, and its gain did not move either. The
 bound here is the document's own and is deliberately **tighter** than the 1.5 dB
 `templates/boom-bap.test.ts` and `second-line.test.ts` assert against `straight-funk`:
 set at the contract it would only repeat what those two files already check, and a drift
@@ -370,7 +372,8 @@ is described under *The walking bass* below.
 
 **Note length.** Every drawn bass note holds on to the next bass onset, or to the next
 bar's downbeat when its own bar has no later note, bounded by two constants that are
-deliberately not one symbol:
+deliberately not one symbol — and, for a feel declaring `bassRestPop`, replaced outright
+on the notes a rest follows:
 
 * **`BASS_SUSTAIN_FLOOR = 2`** — the shortest a note is ever held, and the length a feel
   takes when it opts out. Where the gap is 1 or 2 the floor wins and the ring never
@@ -388,6 +391,27 @@ A feel may declare its own `bassSustain`, which replaces the cap and not the flo
 A declaration at or under the floor is an opt-out: the feel takes the flat floor and does
 not ring.
 
+**A feel may also declare `bassRestPop`, which is a different lever from the cap: it
+shortens rather than lengthens, and only where a rest follows.** `{ gapFrom, sustain }`
+— a drawn note whose gap to the next onset is `gapFrom` sixteenths or more rings
+`sustain` instead of the clamp, and plays one bass velocity tier louder (weak → medium
+→ strong, `VELOCITIES.bass` in `events/velocity.ts`; a note already at `strong` keeps
+it). `straight-funk` is the only feel that declares it, at
+`{ gapFrom: 6, sustain: 2 }`.
+
+**Six is the threshold because a popped note ringing 2 leaves exactly four sixteenths of
+silence — one full beat.** It is the unique value at which the rule means *this note is
+followed by a whole beat of rest*; at five the silence is three sixteenths and at seven a
+beat and a quarter. `gapFrom` must sit above `BASS_SUSTAIN_DEFAULT`, or the pop fires on
+notes the clamp already shortens and the cap goes dead. The accent reaches fewer notes
+than the shortening does, and that is deliberate: a note followed by a long rest tends to
+sit on a strong beat, which already draws `strong`, so 88 of straight-funk's 128 popped
+notes get the length and no promotion. Those are the downbeat root and beat three — the
+stabs — while the 40 that climb are the syncopated pushes, where short *and* hard is the
+pop. The chromatic approach note is never reached: its gap to the next downbeat is 1, so
+it keeps the floor, and since the pop can only shorten it cannot worsen the off-scale
+overrun the clamp exists to bound.
+
 **Quick-24 raised the shared cap from 2 to 3, and splitting the constant was the change
 rather than a tidy-up.** While one symbol was the floor, the default cap *and* the
 short-circuit boundary, raising it handed every undeclaring feel a flat 3 with no gap
@@ -398,7 +422,21 @@ and after — 581 overlapping bass pairs in the catalogue either side of the cha
 case 1.264 sixteenths both times. What it also retired is the claim that two sixteenths was the funk
 articulation: straight-funk's 332 bass notes were all *exactly* 2.00 long, a fixed gate
 rather than a decay, and the clamp is what gives the idiom its long/short contrast — 106
-of them stay at 296 ms while 224 go to 443 ms.
+of them stay at 296 ms while 224 go to 443 ms — the remaining two are clipped by
+`fitToLoop` at the loop end and are shorter than either.
+
+**V3 restored the two conditionally, and does not reverse quick-24.** What quick-24
+retired was the claim that a *flat* 2.00 is the funk articulation; `bassRestPop` brings it
+back on 128 of the 332 notes and leaves 96 ringing 3, taking the feel from 108 short and
+224 long to 236 short and 96 long. The contrast quick-24 argued for is the thing the pop
+is built on rather than the thing it undoes. One groove is the exception and is worth
+knowing about: **`groove-01` comes out flat 2.00 across its whole line and is byte-
+identical to its pre-quick-24 render**, because all 24 of the notes quick-24 lengthened
+there have a gap of six or more and none of its popped notes climbs a tier. The other
+five keep 16–28 long notes each. Bass-over-kick fell −4.86 → −5.17 dB and no `gain.bass`
+was trimmed, for the reason the paragraph above gives — and this time the attack rose on
+40 notes while the tail fell on 128, so a trim would have quietened the pop it exists to
+create.
 
 Two reasons the clamp is the rule and a flat longer number is not. A fixed sustain
 overlaps, and two bass notes a whole tone apart at MIDI 25–26 beat at 2–8 Hz instead of
@@ -744,6 +782,7 @@ to catch a violation.
 | fills | `DEFAULT_FILL` / `FILLS` in `events/fills.ts` |
 | bass register and behaviour | `BASS_*` constants in `events/bass.ts` |
 | how long a feel's drawn bass notes ring | `bassSustain` on `templates/<feel>.ts` — a **cap** on a ring that stops at the next bass onset, floored at `BASS_SUSTAIN_FLOOR = 2`. Absent means `BASS_SUSTAIN_DEFAULT = 3`, the cap every feel shares; a value at or under the floor opts the feel out of ringing. It says nothing about a walking line, which sets its own length and takes precedence |
+| whether a feel's drawn bass pops off a rest | `bassRestPop` on `templates/<feel>.ts` — `{ gapFrom, sustain }`. A drawn note whose gap to the next onset is `gapFrom` sixteenths or more **replaces** the clamp with `sustain` (still floored at `BASS_SUSTAIN_FLOOR`) and plays one `VELOCITIES.bass` tier louder. `gapFrom` must exceed `BASS_SUSTAIN_DEFAULT`. It says nothing about a walking line, which sets its own length and takes precedence |
 | whether a feel or one groove walks its bass | `bassType` on `templates/<feel>.ts` for the whole feel, or on the groove's entry in `catalogue.json` for one of them. The groove wins. A walking line ignores the feel's `patterns.bass`, so declaring both says nothing |
 | comp register, voicing, spread | `COMP_*` constants and `voiceLead` in `events/voicing.ts` |
 | timing feel, lean, drift | `humanize.ts` and the template's `humanize` block |

@@ -35,6 +35,7 @@ export const straightFunk: FeelTemplate = {
     bass: 0,
     comp: -0.2,
   },
+  bassRestPop: { gapFrom: 6, sustain: 2 },
   passes: 4,
   density: { minPerBar: 18, maxPerBar: 44 },
 }
