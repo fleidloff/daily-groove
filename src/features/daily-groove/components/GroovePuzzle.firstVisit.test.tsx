@@ -220,4 +220,46 @@ describe('GroovePuzzle on a first visit', () => {
     expect(saved.attempts).toHaveLength(1)
     expect(saved.attempts[0].correct).toBe(true)
   })
+
+  describe('arriving on an advanced link', () => {
+    const withSearch = async (search: string, run: () => Promise<void>) => {
+      const before = window.location.href
+      window.history.replaceState(null, '', search)
+      try {
+        await run()
+      } finally {
+        window.history.replaceState(null, '', before)
+      }
+    }
+
+    it('gives a first-time visitor the full set, and writes that down (V1)', async () => {
+      await withSearch('?advanced=1', async () => {
+        await renderPuzzle()
+
+        expect(chipTexts(rootGroup())).toHaveLength(12)
+        expect(chipTexts(flavourGroup())).toEqual(flavours())
+        expect(modeSwitch()).toHaveAttribute('aria-checked', 'false')
+        expect(storedPrefs()).toEqual({ tapSounds: true, simpleMode: false })
+      })
+    })
+
+    it('carries on a shared groove link too (V1)', async () => {
+      await withSearch('?advanced=1', async () => {
+        await renderShared()
+
+        expect(chipTexts(rootGroup())).toHaveLength(12)
+        expect(modeSwitch()).toHaveAttribute('aria-checked', 'false')
+      })
+    })
+
+    it('loses to a stored preference (V1)', async () => {
+      await seedPreferences({ simpleMode: true })
+      await withSearch('?advanced=1', async () => {
+        await renderPuzzle()
+
+        expect(chipTexts(rootGroup())).toHaveLength(6)
+        expect(modeSwitch()).toHaveAttribute('aria-checked', 'true')
+      })
+    })
+  })
 })

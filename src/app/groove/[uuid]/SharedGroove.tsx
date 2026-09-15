@@ -17,7 +17,7 @@ export function SharedGroove({ groove }: { groove: Groove }) {
 
   useEffect(() => {
     if (!leavingForToday) return;
-    router.replace("/");
+    router.replace(`/${window.location.search}`);
   }, [leavingForToday, router]);
 
   if (leavingForToday) {

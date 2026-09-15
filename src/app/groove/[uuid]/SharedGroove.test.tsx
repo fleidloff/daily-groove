@@ -75,6 +75,20 @@ describe("a shared link to today's own groove", () => {
     expect(document.querySelector("audio")).toBeNull();
   });
 
+  it("carries the link's query string over, so an advanced link survives the redirect (V4)", async () => {
+    const before = window.location.href;
+    window.history.replaceState(null, "", "?advanced=1");
+    try {
+      render(<SharedGroove groove={todays()} />);
+
+      await waitFor(() =>
+        expect(replaceMock).toHaveBeenCalledWith("/?advanced=1"),
+      );
+    } finally {
+      window.history.replaceState(null, "", before);
+    }
+  });
+
   it("says why the player is being moved", async () => {
     render(<SharedGroove groove={todays()} />);
 

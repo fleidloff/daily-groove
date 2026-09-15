@@ -362,6 +362,26 @@ describe('StatsPage — day one', () => {
     ).toBe(true)
   })
 
+  it('carries the query string back to the puzzle, so an advanced link survives (V4)', async () => {
+    fetchMock.mockResolvedValue(respondWith(dayOne))
+    const before = window.location.href
+    window.history.replaceState(null, '', '?advanced=1')
+    try {
+      render(<StatsPage />)
+
+      await screen.findByTestId('stats-day-one')
+      await waitFor(() =>
+        expect(
+          screen
+            .getAllByRole('link')
+            .some((link) => link.getAttribute('href') === '/?advanced=1'),
+        ).toBe(true),
+      )
+    } finally {
+      window.history.replaceState(null, '', before)
+    }
+  })
+
   it('names no groove', async () => {
     fetchMock.mockResolvedValue(respondWith(dayOne))
 

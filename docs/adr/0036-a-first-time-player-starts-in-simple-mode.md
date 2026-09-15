@@ -25,3 +25,6 @@ how-to-play box names both ways to play.
   and the puzzle behind the switch is identical.
 - The caption under the switch now has to state the real option counts, which is
   the contradiction quick-19 was opened to fix.
+- Overridable by a link since [0056 — A link may set the starting mode, and it sticks](0056-a-link-may-set-the-starting-mode.md): `?advanced=1` fills the
+  same gap with the opposite answer and writes it down, so "never overridden"
+  now means never overridden *by the app*.

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { Chip } from '@/components/controls/Chip'
 import { Button } from '@/components/controls/Button'
 import { Row } from '@/components/layout/Row'
@@ -17,6 +17,10 @@ import { AttemptBars, BUCKETS } from './AttemptBars'
 import { stats } from '@/lib/snippets'
 
 const STATS_ROUTE = '/api/stats'
+
+const subscribeNothing = () => () => {}
+const readSearch = () => window.location.search
+const readNoSearch = () => ''
 
 type View =
   | { kind: 'loading' }
@@ -190,6 +194,8 @@ export function StatsPage() {
     }
   }, [resolveView])
 
+  const search = useSyncExternalStore(subscribeNothing, readSearch, readNoSearch)
+
   const showsSubtitle =
     view.kind === 'loading' || (view.kind === 'ready' && view.stats.puzzlesPlayed > 1)
 
@@ -197,7 +203,7 @@ export function StatsPage() {
     <div className="mx-auto w-full max-w-[620px]">
       <Stack gap="lg">
         <Text tone="muted" size="sm">
-          <Link href="/">{stats.back}</Link>
+          <Link href={`/${search}`}>{stats.back}</Link>
         </Text>
 
         <Stack gap="sm">

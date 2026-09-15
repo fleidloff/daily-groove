@@ -310,4 +310,65 @@ describe('useSimpleMode', () => {
     expect(store.update).toHaveBeenLastCalledWith({ simpleMode: false })
     expect(saved()).toEqual({ tapSounds: false, simpleMode: false })
   })
+
+  it('an advanced link starts the full set, and writes that down (V1)', async () => {
+    const { store, saved } = makeStore({ tapSounds: true })
+    const results = makeResults([])
+    const { result } = renderHook(() =>
+      useSimpleMode({ prefs: store, results, search: '?advanced=1' }),
+    )
+    await waitFor(() => expect(result.current.loaded).toBe(true))
+
+    expect(result.current.simple).toBe(false)
+    expect(store.update).toHaveBeenCalledTimes(1)
+    expect(store.update).toHaveBeenCalledWith({ simpleMode: false })
+    expect(saved()).toEqual({ simpleMode: false, tapSounds: true })
+  })
+
+  it('a stored preference still beats an advanced link (V1)', async () => {
+    const { store } = makeStore({ simpleMode: true, tapSounds: true })
+    const results = makeResults([])
+    const { result } = renderHook(() =>
+      useSimpleMode({ prefs: store, results, search: '?advanced=1' }),
+    )
+    await waitFor(() => expect(result.current.loaded).toBe(true))
+
+    expect(result.current.simple).toBe(true)
+    expect(store.update).not.toHaveBeenCalled()
+  })
+
+  it('a stored false is left alone by an advanced link asking for the same thing (V1)', async () => {
+    const { store } = makeStore({ simpleMode: false, tapSounds: true })
+    const results = makeResults([])
+    const { result } = renderHook(() =>
+      useSimpleMode({ prefs: store, results, search: '?advanced=1' }),
+    )
+    await waitFor(() => expect(result.current.loaded).toBe(true))
+
+    expect(result.current.simple).toBe(false)
+    expect(store.update).not.toHaveBeenCalled()
+  })
+
+  it('a plain link is unchanged by the flag existing (V1)', async () => {
+    const { store, saved } = makeStore({ tapSounds: true })
+    const results = makeResults([])
+    const { result } = renderHook(() =>
+      useSimpleMode({ prefs: store, results, search: '' }),
+    )
+    await waitFor(() => expect(result.current.loaded).toBe(true))
+
+    expect(result.current.simple).toBe(true)
+    expect(saved()).toEqual({ simpleMode: true, tapSounds: true })
+  })
+
+  it('the flag is one-way: ?advanced=0 asks for nothing (V1)', async () => {
+    const { store } = makeStore({ tapSounds: true })
+    const results = makeResults([])
+    const { result } = renderHook(() =>
+      useSimpleMode({ prefs: store, results, search: '?advanced=0' }),
+    )
+    await waitFor(() => expect(result.current.loaded).toBe(true))
+
+    expect(result.current.simple).toBe(true)
+  })
 })

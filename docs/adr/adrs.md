@@ -78,3 +78,4 @@ replaced it.
 | [0053](0053-stats-are-computed-on-the-server.md) | Stats are computed on the server | ✅ Accepted — amends [0001](0001-progress-lives-in-the-browser-only.md) | 2026-09-11 |
 | [0054](0054-the-stats-page-shows-no-guilt.md) | The stats page shows no guilt | ✅ Accepted | 2026-09-11 |
 | [0055](0055-bass-note-length-may-depend-on-the-rest-that-follows.md) | Bass note length may depend on the rest that follows it | ✅ Accepted | 2026-09-15 |
+| [0056](0056-a-link-may-set-the-starting-mode.md) | A link may set the starting mode, and it sticks | ✅ Accepted — amends [0036](0036-a-first-time-player-starts-in-simple-mode.md) | 2026-09-15 |
